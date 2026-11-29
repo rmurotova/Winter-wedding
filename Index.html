@@ -1,1 +1,280 @@
 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winter Love | To‘y taklifnomasi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: #eaf3fa;
+  color: #34495e;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  z-index: 5;
+  pointer-events: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.cover {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: linear-gradient(#dcecf5aa,#dcecf5aa),
+  url('images/winter-bg.jpg') center/cover;
+}
+
+.envelope {
+  max-width: 430px;
+  width: 100%;
+  padding: 45px 22px;
+  background: rgba(255,255,255,.88);
+  border: 1px solid #c6d9e8;
+  box-shadow: 0 10px 40px #8099aa44;
+  border-radius: 12px;
+}
+
+.flower {
+  font-size: 35px;
+  color: #8daec8;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 44px;
+  font-weight: 500;
+  margin: 20px 0;
+}
+
+.subtitle {
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.open-btn {
+  border: 1px solid #8daec8;
+  background: #8daec8;
+  color: white;
+  padding: 14px 30px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+#invitation {
+  display: none;
+  animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  background: linear-gradient(#dcecf599,#dcecf599),
+  url('images/winter-bg.jpg') center/cover;
+}
+
+.card {
+  background: #ffffffdf;
+  padding: 35px 20px;
+  width: 100%;
+  max-width: 440px;
+  border: 1px solid #c4d8e8;
+  box-shadow: 0 8px 35px #758fa044;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 37px;
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+.names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  color: #7899b5;
+  line-height: 1.3;
+}
+
+.date {
+  margin: 25px 0;
+  letter-spacing: 3px;
+  font-size: 14px;
+}
+
+.section {
+  padding: 65px 20px;
+  background: #f7fbff;
+}
+
+.section p {
+  line-height: 1.9;
+  font-size: 14px;
+  max-width: 420px;
+  margin: 15px auto;
+}
+
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.timer div {
+  background: white;
+  border: 1px solid #d3e3ef;
+  padding: 13px 9px;
+  min-width: 65px;
+}
+
+.timer strong {
+  display: block;
+  font-size: 22px;
+}
+
+footer {
+  padding: 35px;
+  background: #dcecf5;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="snow"></div>
+
+<section class="cover" id="cover">
+  <div class="envelope">
+    <div class="flower">❄ ❄ ❄</div>
+    <p class="subtitle">SIZNI TAKLIF QILAMIZ</p>
+    <h1>Winter Love</h1>
+    <p>Oppoq qish ertagiga xush kelibsiz</p>
+    <br>
+    <button class="open-btn" onclick="openInvitation()">
+      TAKLIFNOMANI OCHISH
+    </button>
+    <p class="flower">❄</p>
+  </div>
+</section>
+
+<div id="invitation">
+
+<section class="hero">
+  <div class="card">
+    <div class="flower">❄ ✧ ❄</div>
+    <p class="subtitle">BIZNING TO‘YIMIZ</p>
+    <div class="names">Kelin<br>&<br>Kuyov</div>
+    <p class="date">15 DEKABR 2026 | 18:00</p>
+    <p>Hayotimizdagi eng go‘zal kunni siz bilan birga nishonlashdan mamnun bo‘lamiz.</p>
+    <div class="flower">❄ ❄ ❄</div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>To‘yimizga qancha qoldi?</h2>
+  <p>Ushbu baxtli kunni birgalikda kutamiz.</p>
+  <div class="timer">
+    <div><strong id="days">00</strong><small>Kun</small></div>
+    <div><strong id="hours">00</strong><small>Soat</small></div>
+    <div><strong id="minutes">00</strong><small>Daqiqa</small></div>
+    <div><strong id="seconds">00</strong><small>Soniya</small></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Sizni kutamiz</h2>
+  <p>Aziz mehmonimiz! Sizning tashrifingiz biz uchun eng katta sovg‘alardan biridir.</p>
+  <h2>To‘y manzili</h2>
+  <p>To‘yxona nomi va manzili bu yerga yoziladi.</p>
+  <a href="https://maps.google.com" target="_blank">
+    Xarita va yo‘lni ochish
+  </a>
+</section>
+
+<footer>
+  Sevgi bilan ❄
+  <p>Winter Love</p>
+</footer>
+
+</div>
+
+<script>
+function openInvitation() {
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('invitation').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+const snow = document.getElementById('snow');
+
+for(let i=0;i<35;i++){
+  const flake=document.createElement('div');
+  flake.className='snow';
+  flake.textContent='❄';
+  flake.style.left=Math.random()*100+'%';
+  flake.style.fontSize=(10+Math.random()*15)+'px';
+  flake.style.animationDuration=(5+Math.random()*8)+'s';
+  flake.style.animationDelay=Math.random()*5+'s';
+  snow.appendChild(flake);
+}
+
+const weddingDate = new Date("December 15, 2026 18:00:00").getTime();
+
+setInterval(function(){
+  const now = new Date().getTime();
+  const distance = weddingDate-now;
+
+  if(distance < 0) return;
+
+  document.getElementById('days').textContent =
+    Math.floor(distance/(1000*60*60*24));
+
+  document.getElementById('hours').textContent =
+    Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+
+  document.getElementById('minutes').textContent =
+    Math.floor((distance%(1000*60*60))/(1000*60));
+
+  document.getElementById('seconds').textContent =
+    Math.floor((distance%(1000*60))/1000);
+},1000);
+</script>
+
+</body>
+</html>
+
