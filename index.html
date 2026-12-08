@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toy taklifnomasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0b1626;--night2:#16294a;--ice:#dcebf5;--frost:#f6fafc;--steel:#6f93ae;--gold:#c9b27c;--ink:#1b2c42}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;font-weight:300;color:var(--ink);background:var(--frost);line-height:1.7}
+h1,h2,.serif{font-family:'Cormorant Garamond',Georgia,serif}
+svg{display:block}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;color:var(--frost);
+  background:linear-gradient(180deg,#07101e 0%,var(--night2) 75%,#2a4468 100%);overflow:hidden;padding:5rem 1.5rem 9rem}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.moon{position:absolute;top:5%;right:8%;width:clamp(70px,18vw,120px);z-index:0}
+.forest{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:34%;z-index:1}
+.hero-inner{position:relative;z-index:3;max-width:30rem}
+.frame{position:relative;padding:3.2rem 1.5rem;border:1px solid rgba(220,235,245,.35);background:rgba(7,16,30,.35);backdrop-filter:blur(2px)}
+.frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,178,124,.5);pointer-events:none}
+.corner{position:absolute;width:30px;height:30px;color:var(--gold);background:#0f1f38;padding:4px;border-radius:50%}
+.c1{top:-15px;left:-15px}.c2{top:-15px;right:-15px}.c3{bottom:-15px;left:-15px}.c4{bottom:-15px;right:-15px}
+.small{font-size:.95rem;letter-spacing:.08em;color:var(--ice)}
+.names{font-size:clamp(3rem,15vw,5.2rem);font-weight:400;font-style:italic;line-height:1.05;margin:1.2rem 0}
+.names span{display:block}
+.names .amp{font-size:.45em;color:var(--gold);font-style:normal;margin:.1em 0}
+.date-big{font-size:1.5rem;font-weight:600;letter-spacing:.06em}
+.scroll{position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);z-index:3;color:var(--night2);font-size:.8rem;text-decoration:none}
+.drift{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:60px;z-index:2;color:var(--ice)}
+
+/* SECTIONS */
+section{padding:4.5rem 1.5rem;text-align:center}
+.wrap{max-width:34rem;margin:auto}
+h2{font-size:2.2rem;font-weight:600;font-style:italic;color:var(--night2);margin-bottom:1rem}
+.ice-bg{background:linear-gradient(180deg,var(--ice),var(--frost))}
+.flake{width:34px;margin:0 auto 1.2rem;color:var(--steel)}
+.branch{width:min(260px,70%);margin:2rem auto 0;color:var(--steel)}
+
+.details{display:grid;gap:1.2rem;margin-top:2rem}
+.detail{padding:1.4rem;background:rgba(255,255,255,.75);border:1px solid rgba(111,147,174,.35)}
+.detail b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--night2)}
+.detail span{color:var(--steel)}
+
+/* PROGRAM */
+.program{margin:2rem auto 0;max-width:22rem;text-align:left;border-left:1px solid var(--steel);padding-left:1.6rem}
+.program li{list-style:none;position:relative;padding-bottom:1.4rem}
+.program li::before{content:"";position:absolute;left:-2.05rem;top:.55rem;width:.9rem;height:.9rem;background:var(--frost);border:1px solid var(--gold);transform:rotate(45deg)}
+.program b{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--night2);margin-right:.6rem}
+
+/* COUNTDOWN */
+.count{background:var(--night);color:var(--frost);position:relative;overflow:hidden}
+.count h2{color:var(--frost)}
+.timer{display:flex;justify-content:center;gap:.8rem;margin-top:1.5rem}
+.timer div{min-width:4.2rem;padding:.9rem .3rem;border:1px solid rgba(201,178,124,.55)}
+.timer strong{display:block;font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:400;line-height:1;color:var(--gold)}
+.timer small{font-size:.75rem;color:var(--ice)}
+
+.btn{display:inline-block;margin:1.5rem .3rem 0;padding:.9rem 2rem;background:var(--night2);color:var(--frost);text-decoration:none;border:1px solid var(--night2);transition:background .2s,color .2s}
+.btn:hover,.btn:focus-visible{background:transparent;color:var(--night2)}
+.btn.alt{background:transparent;color:var(--night2)}
+.btn.alt:hover,.btn.alt:focus-visible{background:var(--night2);color:var(--frost)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+footer{position:relative;background:var(--night);color:var(--ice);text-align:center;padding:4rem 1.5rem 0;overflow:hidden}
+footer .serif{font-size:1.5rem;font-style:italic;color:var(--frost)}
+footer .forest2{width:100%;height:90px;margin-top:2rem;color:#122340}
+/* KIRISH (konvert) */
+body.locked{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:2rem;text-align:center;color:var(--frost);
+  background:radial-gradient(ellipse at 50% 20%,var(--night2),#07101e 75%);transition:opacity .8s,transform .8s}
+.intro.gone{opacity:0;transform:scale(1.06);pointer-events:none}
+.intro .serif{font-size:clamp(2rem,9vw,3rem);font-style:italic;line-height:1.15}
+.intro .serif i{display:block;font-size:.5em;font-style:normal;color:var(--gold)}
+.env{position:relative;width:min(300px,78vw);height:200px;background:#e6f0f7;border:0;cursor:pointer;padding:0;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.env::before{content:"";position:absolute;inset:0;background:#d2e3ef;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:1}
+.flap{position:absolute;top:0;left:0;right:0;height:58%;background:#bcd3e3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease,background .7s;z-index:3}
+.seal{position:absolute;left:50%;top:58%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;z-index:4;
+  box-shadow:0 3px 10px rgba(0,0,0,.35);animation:pulse 2.2s ease-in-out infinite;transition:opacity .4s}
+.seal svg{width:30px;height:30px}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0;animation:none}
+.hint{font-size:.9rem;letter-spacing:.06em;color:var(--ice);opacity:.85}
+@keyframes pulse{50%{transform:scale(1.1)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+body.opened .hero-inner{animation:rise 1.2s .35s both}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seal{animation:none}.flap,.intro{transition-duration:.01s}body.opened .hero-inner{animation:none}}
+</style>
+</head>
+<body class="locked">
+
+<!-- Kirish ekrani: bosilgach taklifnoma ochiladi -->
+<div class="intro" id="intro">
+  <p class="serif"><span id="iGroom">Jasur</span> &amp; <span id="iBride">Madina</span><i>sizni toyga taklif qiladi</i></p>
+  <button class="env" id="env" aria-label="Taklifnomani ochish">
+    <span class="flap"></span>
+    <span class="seal"><svg viewBox="0 0 24 24"><use href="#flake"/></svg></span>
+  </button>
+  <p class="hint">Taklifnomani ochish uchun bosing</p>
+</div>
+
+<!-- Qayta ishlatiladigan SVG shakllar -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pine" viewBox="0 0 60 100"><polygon fill="currentColor" points="30,0 46,28 37,28 52,55 42,55 58,86 2,86 18,55 8,55 23,28 14,28"/><rect fill="currentColor" x="26" y="86" width="8" height="14"/></symbol>
+    <symbol id="flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2M5.5 8.5H3M5.5 15.5H3M18.5 8.5H21M18.5 15.5H21"/></g></symbol>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+</svg>
+
+<header class="hero">
+  <svg class="moon" viewBox="0 0 120 120" aria-hidden="true">
+    <circle cx="60" cy="60" r="60" fill="url(#glow)"/>
+    <circle cx="60" cy="60" r="26" fill="#eef4f8"/>
+    <circle cx="70" cy="52" r="22" fill="#12233d" opacity=".0"/>
+    <circle cx="52" cy="54" r="4" fill="#d3dee6"/><circle cx="68" cy="68" r="5" fill="#d3dee6"/><circle cx="64" cy="48" r="2.5" fill="#d3dee6"/>
+  </svg>
+
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <svg class="forest" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g style="color:#1d3558">
+      <use href="#pine" x="-10" y="40" width="50" height="85"/><use href="#pine" x="60" y="50" width="44" height="75"/>
+      <use href="#pine" x="140" y="38" width="52" height="88"/><use href="#pine" x="230" y="48" width="46" height="78"/>
+      <use href="#pine" x="300" y="36" width="54" height="90"/><use href="#pine" x="365" y="46" width="48" height="80"/>
+    </g>
+    <g style="color:#0d1b30">
+      <use href="#pine" x="20" y="58" width="60" height="100"/><use href="#pine" x="100" y="66" width="52" height="90"/>
+      <use href="#pine" x="185" y="56" width="62" height="104"/><use href="#pine" x="265" y="68" width="50" height="88"/>
+      <use href="#pine" x="335" y="58" width="60" height="100"/>
+    </g>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="frame">
+      <svg class="corner c1"><use href="#flake"/></svg><svg class="corner c2"><use href="#flake"/></svg>
+      <svg class="corner c3"><use href="#flake"/></svg><svg class="corner c4"><use href="#flake"/></svg>
+      <p class="small">Sizni nikoh to‘yimizga taklif etamiz</p>
+      <h1 class="names"><span id="groom">Jasur</span><span class="amp">&amp;</span><span id="bride">Madina</span></h1>
+      <p class="date-big" id="dateText">20 yanvar 2027</p>
+    </div>
+  </div>
+
+  <svg class="drift" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" d="M0 60V35c40-25 70 5 110-8s70-22 110-4 80 10 100-6 50-10 80 4v39z"/>
+  </svg>
+</header>
+
+<section id="info" class="ice-bg">
+  <div class="wrap">
+    <svg class="flake"><use href="#flake"/></svg>
+    <h2>Aziz mehmonlar!</h2>
+    <p>Hayotimizdagi eng go‘zal kunni siz bilan birga o‘tkazishni istaymiz. Qishning musaffo oqshomida siz bilan ko‘rishishdan xursand bo‘lamiz.</p>
+    <div class="details">
+      <div class="detail"><b id="dateLong">20 yanvar, chorshanba</b><span>Toy sanasi</span></div>
+      <div class="detail"><b id="timeText">18:00</b><span>Mehmonlar kutib olinishi</span></div>
+      <div class="detail"><b id="place">“Oq saroy” to‘yxonasi</b><span id="address">Toshkent sh., Namuna ko‘chasi, 1-uy</span></div>
+    </div>
+    <a class="btn" id="mapLink" href="#" target="_blank" rel="noopener">Xaritada ochish</a>
+
+    <!-- Qarag'ay shoxi bezagi -->
+    <svg class="branch" viewBox="0 0 260 40" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+        <path d="M10 20H250"/>
+        <path d="M40 20l-8-10M40 20l-8 10M70 20l-8-10M70 20l-8 10M100 20l-8-10M100 20l-8 10M160 20l8-10M160 20l8 10M190 20l8-10M190 20l8 10M220 20l8-10M220 20l8 10"/>
+      </g>
+      <circle cx="130" cy="20" r="7" fill="#c9b27c"/><circle cx="130" cy="20" r="3" fill="#f6fafc"/>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Kecha dasturi</h2>
+    <ul class="program">
+      <li><b>18:00</b>Mehmonlarni kutib olish</li>
+      <li><b>19:00</b>Nikoh marosimi</li>
+      <li><b>19:30</b>Ziyofat va tabriklar</li>
+      <li><b>21:30</b>Raqs va qishki shirinliklar</li>
+    </ul>
+    <a class="btn" id="rsvp" href="#" target="_blank" rel="noopener">Kelishimni tasdiqlayman</a>
+    <a class="btn alt" id="call" href="#">Qo‘ng‘iroq qilish</a>
+  </div>
+</section>
+
+<section class="count">
+  <div class="wrap">
+    <svg class="flake" style="color:var(--gold)"><use href="#flake"/></svg>
+    <h2>Toygacha qolgan vaqt</h2>
+    <div class="timer" role="timer">
+      <div><strong id="d">0</strong><small>kun</small></div>
+      <div><strong id="h">0</strong><small>soat</small></div>
+      <div><strong id="m">0</strong><small>daqiqa</small></div>
+      <div><strong id="s">0</strong><small>soniya</small></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="serif">Sizni intizorlik bilan kutamiz</p>
+  <p id="families">Jasur va Madina oilalari</p>
+  <svg class="forest2" viewBox="0 0 400 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <use href="#pine" x="0" y="10" width="50" height="85"/><use href="#pine" x="55" y="25" width="40" height="70"/>
+    <use href="#pine" x="110" y="5" width="56" height="95"/><use href="#pine" x="180" y="22" width="42" height="72"/>
+    <use href="#pine" x="235" y="8" width="54" height="92"/><use href="#pine" x="300" y="24" width="40" height="70"/>
+    <use href="#pine" x="350" y="10" width="52" height="88"/>
+  </svg>
+</footer>
+
+<audio id="bgm" loop><!-- Musiqa qo'shish uchun: <source src="music.mp3" type="audio/mpeg"> --></audio>
+
+<script>
+/* ====== MA'LUMOTLARNI SHU YERDA O'ZGARTIRING ====== */
+const CONFIG = {
+  groom: "Jasur",
+  bride: "Madina",
+  dateISO: "2027-01-20T18:00:00",
+  dateText: "20 yanvar 2027",
+  dateLong: "20 yanvar, chorshanba",
+  time: "18:00",
+  place: "“Oq saroy” to‘yxonasi",
+  address: "Toshkent sh., Namuna ko‘chasi, 1-uy",
+  mapUrl: "https://maps.google.com",
+  telegram: "https://t.me/username",   // tasdiqlash uchun Telegram havolasi
+  phone: "+998901234567",
+  families: "Jasur va Madina oilalari"
+};
+/* ================================================= */
+const $ = id => document.getElementById(id);
+$("groom").textContent = CONFIG.groom; $("bride").textContent = CONFIG.bride;
+$("dateText").textContent = CONFIG.dateText; $("dateLong").textContent = CONFIG.dateLong;
+$("timeText").textContent = CONFIG.time; $("place").textContent = CONFIG.place;
+$("address").textContent = CONFIG.address; $("families").textContent = CONFIG.families;
+$("mapLink").href = CONFIG.mapUrl; $("rsvp").href = CONFIG.telegram; $("call").href = "tel:" + CONFIG.phone;
+document.title = CONFIG.groom + " & " + CONFIG.bride + " — toy taklifnomasi";
+
+$("iGroom").textContent = CONFIG.groom; $("iBride").textContent = CONFIG.bride;
+scrollTo(0, 0);
+function openInvite(){
+  const env = $("env");
+  if (env.classList.contains("open")) return;
+  env.classList.add("open");
+  const bgm = $("bgm");
+  if (bgm.querySelector("source")) bgm.play().catch(() => {});
+  setTimeout(() => { $("intro").classList.add("gone"); document.body.classList.remove("locked"); document.body.classList.add("opened"); }, 850);
+  setTimeout(() => $("intro").remove(), 1800);
+}
+$("env").addEventListener("click", openInvite);
+
+const target = new Date(CONFIG.dateISO).getTime();
+function tick(){
+  const t = Math.max(0, target - Date.now()) / 1000;
+  $("d").textContent = Math.floor(t / 86400);
+  $("h").textContent = Math.floor(t % 86400 / 3600);
+  $("m").textContent = Math.floor(t % 3600 / 60);
+  $("s").textContent = Math.floor(t % 60);
+}
+tick(); setInterval(tick, 1000);
+
+/* Qor va yulduzlar */
+(function(){
+  const c = $("snow"), x = c.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let w, h, flakes = [], stars = [];
+  function size(){
+    w = c.width = c.offsetWidth; h = c.height = c.offsetHeight;
+    flakes = Array.from({length: Math.round(w / 8)}, () => ({x: Math.random()*w, y: Math.random()*h, r: Math.random()*2.4+.6, v: Math.random()*.8+.3, p: Math.random()*6.28}));
+    stars = Array.from({length: 45}, () => ({x: Math.random()*w, y: Math.random()*h*.5, r: Math.random()*1.1+.3, p: Math.random()*6.28}));
+  }
+  size(); addEventListener("resize", size);
+  function draw(){
+    x.clearRect(0, 0, w, h);
+    for (const s of stars){ s.p += .03; x.fillStyle = "rgba(255,244,214," + (.4 + Math.sin(s.p)*.35) + ")"; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.28); x.fill(); }
+    x.fillStyle = "rgba(246,250,252,.88)";
+    for (const f of flakes){
+      if (!still){ f.y += f.v; f.p += .01; f.x += Math.sin(f.p)*.4; }
+      if (f.y > h + 5){ f.y = -5; f.x = Math.random()*w; }
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.28); x.fill();
+    }
+    if (!still) requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
